@@ -1,0 +1,73 @@
+
+#ifndef __HEX_LOGGER_H__
+#define __HEX_LOGGER_H__
+
+#include <stdint.h>
+
+#ifndef HEX_LOGGER_BUFFER_SIZE
+#define HEX_LOGGER_BUFFER_SIZE      (64U)
+#endif /* HEX_LOGGER_BUFFER_SIZE */
+
+#define HEX_LOGGER_LEVEL_INFO           (0U)
+#define HEX_LOGGER_LEVEL_WARN           (1U)
+#define HEX_LOGGER_LEVEL_ERROR          (2U)
+#define HEX_LOGGER_LEVEL_DEBUG          (3U)
+
+struct hex_logger_instance {
+    void (*send)(uint8_t* data, size_t size);
+    uint8_t* buffer;
+    uint8_t length;
+};
+
+#define HEX_LOGGER_DEFINE(_name, _send)                                                         \
+uint8_t hex_logger_##_name##_buffer[HEX_LOGGER_BUFFER_SIZE];                                    \
+                                                                                                \
+struct hex_logger_instance hex_logger_##_name = {                                               \
+    .send = _send,                                                                              \
+    .buffer = hex_logger_##_name##_buffer,                                                      \
+};
+
+#define HEX_LOGGER_BUFFER(_name)                                                                \
+    ((hex_logger_##_name).buffer)
+
+#define HEX_LOGGER_BUFFER_LENGTH(_name)                                                          \
+    ((hex_logger_##_name).length)
+
+#define HEX_LOGGER_SEND_PACKET(_name)                                                  \
+    (hex_logger_##_name).send(HEX_LOGGER_BUFFER(_name), HEX_LOGGER_BUFFER_LENGTH(_name))
+
+#define HEX_LOGGER_HEADER(_name, _level, _file, _line, _param)                                  \
+do {                                                                                            \
+    HEX_LOGGER_BUFFER(_name)[0] = 0xDE;                                                         \
+    HEX_LOGGER_BUFFER(_name)[1] = 0xAD;                                                         \
+    HEX_LOGGER_BUFFER(_name)[2] = (HEX_LOGGER_LEVEL_##_level);                                  \
+    HEX_LOGGER_BUFFER(_name)[3] = (_file >> 8);                                                 \
+    HEX_LOGGER_BUFFER(_name)[4] = (_file & 0xFF);                                               \
+    HEX_LOGGER_BUFFER(_name)[5] = (_line >> 8);                                                 \
+    HEX_LOGGER_BUFFER(_name)[6] = (_line & 0xFF);                                               \
+    HEX_LOGGER_BUFFER(_name)[7] = (_param >> 8);                                                \
+    HEX_LOGGER_BUFFER(_name)[8] = (_param & 0xFF);                                              \
+                                                                                                \
+    HEX_LOGGER_BUFFER_LENGTH(_name) = 9;                                                        \
+}while(0);
+
+#define HEX_LOGGER_FOOTER(_name)                                                                \
+do {                                                                                            \
+    HEX_LOGGER_BUFFER(_name)[HEX_LOGGER_BUFFER_LENGTH(_name)] = 0x1A;                           \
+    HEX_LOGGER_BUFFER(_name)[HEX_LOGGER_BUFFER_LENGTH(_name) + 1] = 0xFE;                       \
+    HEX_LOGGER_BUFFER_LENGTH(_name) += 2;                                                       \
+}while(0);
+
+#define HEX_LOGGER_SEND_U8(_name, _level, _file, _param, _value)                            \
+do {                                                                                        \
+    HEX_LOGGER_HEADER(_name, _level, _file, __LINE__, _param);                              \
+                                                                                            \
+    HEX_LOGGER_BUFFER(_name)[HEX_LOGGER_BUFFER_LENGTH(_name)] = 1;                          \
+    HEX_LOGGER_BUFFER(_name)[HEX_LOGGER_BUFFER_LENGTH(_name) + 1] = (uint8_t)_value;        \
+                                                                                            \
+    HEX_LOGGER_BUFFER_LENGTH(_name) += 2;                                                   \
+    HEX_LOGGER_FOOTER(_name);                                                               \
+    HEX_LOGGER_SEND_PACKET(_name);                                                          \
+}while(0);
+
+#endif /* __HEX_LOGGER_H__ */

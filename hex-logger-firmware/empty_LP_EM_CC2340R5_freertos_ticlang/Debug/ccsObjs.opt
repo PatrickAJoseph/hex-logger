@@ -1,0 +1,9 @@
+"./empty.o"
+"./syscfg/ti_devices_config.o"
+"./syscfg/ti_drivers_config.o"
+"./syscfg/ti_freertos_config.o"
+"./syscfg/ti_freertos_portable_config.o"
+"./main_freertos.o"
+"../lpf3_freertos.cmd"
+-lti_utils_build_linker.cmd.genlibs
+-llibc.a
