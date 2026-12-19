@@ -30,3 +30,15 @@ debug_symbols:
     counter_8:
         type: i64
         description: Signed 64-bit counter
+    
+    counter_9:
+        type: float
+        description: Floating point counter
+    
+    counter_10:
+        type: double
+        description: Double floating point counter
+    
+    string_1:
+        type: string
+        description: Test string 1

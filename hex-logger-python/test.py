@@ -7,5 +7,6 @@ log_instance = hex_logger.hex_logger(  port = 'COM8',
 
 log_instance.open()
 
-for i in range(0, 10):
+for i in range(0, 100):
     log_instance.process()
+    print(log_instance.get_symbol_table())

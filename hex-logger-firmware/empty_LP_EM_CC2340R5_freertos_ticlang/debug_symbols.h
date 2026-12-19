@@ -17,6 +17,12 @@
 #define DEBUG_SYMBOL_counter_7_type U64
 #define DEBUG_SYMBOL_counter_8_index  7
 #define DEBUG_SYMBOL_counter_8_type I64
+#define DEBUG_SYMBOL_counter_9_index  8
+#define DEBUG_SYMBOL_counter_9_type FLOAT
+#define DEBUG_SYMBOL_counter_10_index  9
+#define DEBUG_SYMBOL_counter_10_type DOUBLE
+#define DEBUG_SYMBOL_string_1_index  10
+#define DEBUG_SYMBOL_string_1_type STRING
 
 
 #endif /* __DEBUG_SYMBOLS_H__ */

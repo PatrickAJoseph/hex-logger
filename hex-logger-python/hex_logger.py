@@ -216,7 +216,7 @@ class hex_logger:
             self.symbol_info_list[index][5] = 'WARN'
         elif( packet_info[0] == 2 ):
             self.symbol_info_list[index][5] = 'ERROR'
-        elif( packet_info[6] == 3 ):
+        elif( packet_info[0] == 3 ):
             self.symbol_info_list[index][5] = 'DEBUG'
 
         if symbol_info[2] == 'u8' or symbol_info[2] == 'U8':
@@ -235,6 +235,12 @@ class hex_logger:
             symbol_info[4] = str(struct.unpack('>Q', bytes(payload))[0])
         elif symbol_info[2] == 'i64' or symbol_info[2] == 'I64':
             symbol_info[4] = str(struct.unpack('>q', bytes(payload))[0])
+        elif symbol_info[2] == 'float' or symbol_info[2] == 'FLOAT':
+            symbol_info[4] = str(struct.unpack('>f', bytes(payload))[0])
+        elif symbol_info[2] == 'double' or symbol_info[2] == 'DOUBLE':
+            symbol_info[4] = str(struct.unpack('>d', bytes(payload))[0])
+        elif symbol_info[2] == 'string' or symbol_info[2] == 'STRING':
+            symbol_info[4] = bytes(payload).decode('utf-8')
 
         symbol_info[6] = time.perf_counter() - self.start_timestamp
 
@@ -262,3 +268,12 @@ class hex_logger:
 
         symbol_info = self.update_symbol_info(self.extract_packet_info(self.read_packet()))
         self.logger.write(f"{symbol_info[6]},{symbol_info[7]},{symbol_info[5]},{symbol_info[1]},{symbol_info[4]}\n")
+
+    def get_symbol_table(self):
+
+        table = []
+
+        for symbol_info in self.symbol_info_list:
+            table.append(f"{symbol_info[6]},{symbol_info[7]},{symbol_info[5]},{symbol_info[1]},{symbol_info[4]}")
+        
+        return table

@@ -15,6 +15,21 @@ UART2_Params uartParams;
 
 HEX_LOGGER_FILE_MARKER(0);
 
+struct counter {
+    uint8_t counter_1;
+    int8_t counter_2;
+    uint16_t counter_3;
+    int16_t counter_4;
+    uint32_t counter_5;
+    int32_t counter_6;
+    uint64_t counter_7;
+    int64_t counter_8;
+    float counter_9;
+    double counter_10;
+};
+
+struct counter counter;
+
 void uart_send(uint8_t* data, size_t size)
 {
     UART2_write(uartHandle, (void*)data, size, NULL);
@@ -28,10 +43,6 @@ HEX_LOGGER_DEFINE(test_logger, uart_send);
  */
 void *mainThread(void *arg0)
 {
-    /* 1 second delay */
-    uint32_t time = 1;
-    uint8_t counter = 0;
-
     /* Call driver init functions */
     GPIO_init();
 
@@ -49,9 +60,30 @@ void *mainThread(void *arg0)
 
     while (1)
     {
-        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_1, counter);
-        counter++;
-        sleep(time);
+        counter.counter_1++;
+        counter.counter_2++;
+        counter.counter_3++;
+        counter.counter_4++;
+        counter.counter_5++;
+        counter.counter_6++;
+        counter.counter_7++;
+        counter.counter_8++;
+        counter.counter_9 += 0.01f;
+        counter.counter_10 += 0.02;
+
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_1, counter.counter_1);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_2, counter.counter_2);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_3, counter.counter_3);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_4, counter.counter_4);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_5, counter.counter_5);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_6, counter.counter_6);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_7, counter.counter_7);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_8, counter.counter_8);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_9, counter.counter_9);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_10, counter.counter_10);
+        HEX_LOGGER_SEND(test_logger, DEBUG, 0, string_1, "This is test string 1");
+
+        usleep(1000 * 100);
         GPIO_toggle(CONFIG_GPIO_LED_0);
     }
 }
