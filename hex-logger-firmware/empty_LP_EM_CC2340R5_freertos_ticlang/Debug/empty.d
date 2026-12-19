@@ -28,7 +28,8 @@ empty.o: ../empty.c \
  C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/drivers/dpl/SemaphoreP.h \
  C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/drivers/utils/RingBuf.h \
  syscfg/ti_drivers_config.h \
- ../hex_logger.h
+ ../hex_logger.h \
+ F:/Projects/hex-logger/hex-logger/hex-logger-firmware/empty_LP_EM_CC2340R5_freertos_ticlang/debug_symbols.h
 C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/posix/ticlang/unistd.h:
 C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/posix/ticlang/sys/types.h:
 C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/posix/ticlang/sys/_internal.h:
@@ -57,3 +58,4 @@ C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/drivers/dpl/SemaphoreP.h:
 C:/ti/simplelink_lowpower_f3_sdk_9_14_00_39/source/ti/drivers/utils/RingBuf.h:
 syscfg/ti_drivers_config.h:
 ../hex_logger.h:
+F:/Projects/hex-logger/hex-logger/hex-logger-firmware/empty_LP_EM_CC2340R5_freertos_ticlang/debug_symbols.h:

@@ -13,6 +13,8 @@
 UART2_Handle uartHandle;
 UART2_Params uartParams;
 
+HEX_LOGGER_FILE_MARKER(0);
+
 void uart_send(uint8_t* data, size_t size)
 {
     UART2_write(uartHandle, (void*)data, size, NULL);
@@ -28,6 +30,7 @@ void *mainThread(void *arg0)
 {
     /* 1 second delay */
     uint32_t time = 1;
+    uint8_t counter = 0;
 
     /* Call driver init functions */
     GPIO_init();
@@ -46,7 +49,8 @@ void *mainThread(void *arg0)
 
     while (1)
     {
-        HEX_LOGGER_SEND_U8(test_logger, INFO, 0, 0, 0);
+        HEX_LOGGER_SEND(test_logger, INFO, 0, counter_1, counter);
+        counter++;
         sleep(time);
         GPIO_toggle(CONFIG_GPIO_LED_0);
     }

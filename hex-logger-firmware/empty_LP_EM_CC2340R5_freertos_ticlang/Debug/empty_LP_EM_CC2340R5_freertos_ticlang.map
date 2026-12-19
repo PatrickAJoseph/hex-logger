@@ -1,7 +1,7 @@
 ******************************************************************************
             TI ARM Clang Linker PC v5.1.1                      
 ******************************************************************************
->> Linked Fri Dec 18 23:34:35 2026
+>> Linked Sat Dec 19 17:09:31 2026
 
 OUTPUT FILE NAME:   <empty_LP_EM_CC2340R5_freertos_ticlang.out>
 ENTRY POINT SYMBOL: "resetISR"  address: 00003e19
@@ -11,7 +11,7 @@ MEMORY CONFIGURATION
 
          name            origin    length      used     unused   attr    fill
 ----------------------  --------  ---------  --------  --------  ----  --------
-  FLASH                 00000000   00080000  000040b6  0007bf4a  R  X
+  FLASH                 00000000   00080000  000040ba  0007bf46  R  X
   SRAM                  20000000   00009000  00003680  00005980  RW X
   S2RRAM                40098000   00001000  00000000  00001000  RW  
   CCFG                  4e020000   00000800  00000800  00000000  R   
@@ -23,11 +23,11 @@ SEGMENT ALLOCATION MAP
 
 run origin  load origin   length   init length attrs members
 ----------  ----------- ---------- ----------- ----- -------
-00000000    00000000    000040bc   000040bc    r-x
+00000000    00000000    000040c0   000040c0    r-x
   00000000    00000000    0000008c   0000008c    r-- .resetVecs
-  00000090    00000090    00003eac   00003eac    r-x .text
-  00003f3c    00003f3c    000000fa   000000fa    r-- .rodata
-  00004038    00004038    00000084   00000084    r-- .cinit
+  00000090    00000090    00003eb0   00003eb0    r-x .text
+  00003f40    00003f40    000000fa   000000fa    r-- .rodata
+  0000403c    0000403c    00000084   00000084    r-- .cinit
 20000000    20000000    00000358   00000000    rw-
   20000000    20000000    00000358   00000000    rw- .data
 20000400    20000400    00000020   00000000    rw-
@@ -52,7 +52,7 @@ section   page    origin      length       input sections
 
 .binit     0    00000000    00000000     
 
-.text      0    00000090    00003eac     
+.text      0    00000090    00003eb0     
                   00000090    00000214     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2LPF3_hwiIntFxn)
                   000002a4    00000180                        : UART2LPF3.c.obj (.text.UART2_open)
                   00000424    00000156                        : UART2.c.obj (.text.UART2_writeTimeoutBlocking)
@@ -77,70 +77,70 @@ section   page    origin      length       input sections
                   000015d8    000000b4     ti_freertos_config.o (.text.xTaskRemoveFromEventList)
                   0000168c    000000a4     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.PowerCC23X0_lfxtQual)
                   00001730    000000a4                        : PowerCC23X0.c.obj (.text.PowerLPF3_sleep)
-                  000017d4    00000090     empty.o (.text.mainThread)
-                  00001864    00000090     ti_freertos_config.o (.text.vTaskDelete)
-                  000018f4    00000090     ti_freertos_config.o (.text.vTaskSuspend)
-                  00001984    00000090     ti_freertos_config.o (.text.xQueueGenericReset)
-                  00001a14    0000008c     ti_freertos_config.o (.text.HwiP_construct)
-                  00001aa0    0000008c     ti_freertos_config.o (.text.xTaskPriorityInherit)
-                  00001b2c    00000080     ti_freertos_config.o (.text.prvAddCurrentTaskToDelayedList)
-                  00001bac    00000080     ti_freertos_config.o (.text.vTaskSwitchContext)
-                  00001c2c    0000007c     ti_freertos_config.o (.text.ClockP_startup)
-                  00001ca8    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
-                  00001d24    00000078     ti_freertos_config.o (.text.ClockP_hwiCallback)
-                  00001d9c    00000078     drivers_cc23x0r5.a : GPIOLPF3.c.obj (.text.GPIO_setConfigAndMux)
-                  00001e14    00000078     ti_freertos_config.o (.text.xQueueReceiveFromISR)
-                  00001e8c    00000076     ti_freertos_config.o (.text.prvCopyDataToQueue)
-                  00001f02    00000002     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2LPF3_eventCallback)
-                  00001f04    00000074     ti_freertos_config.o (.text.prvUnlockQueue)
-                  00001f78    00000070     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.PowerCC23X0_startHFXT)
-                  00001fe8    00000070                        : PowerCC23X0.c.obj (.text.Power_sleep)
-                  00002058    00000070                        : UART2LPF3.c.obj (.text.UART2Support_dmaStopTx)
-                  000020c8    00000070     ti_freertos_config.o (.text.prvInitialiseNewTask)
-                  00002138    00000070     ti_freertos_config.o (.text.vTaskPriorityDisinheritAfterTimeout)
-                  000021a8    0000006c     ti_freertos_config.o (.text.prvCheckForValidListAndQueue)
-                  00002214    00000068     ti_freertos_config.o (.text.ClockP_start)
-                  0000227c    00000064     driverlib.a : interrupt.c.obj (.text.IntSetPriority)
-                  000022e0    00000064     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2Support_dmaStopRx)
-                  00002344    00000064     ti_freertos_config.o (.text.xQueueGiveFromISR)
-                  000023a8    00000064     ti_freertos_config.o (.text.xTaskCreate)
-                  0000240c    00000060     ti_freertos_config.o (.text.ClockP_stop)
-                  0000246c    00000060     ti_freertos_config.o (.text.xTaskPriorityDisinherit)
-                  000024cc    0000005c     ti_freertos_config.o (.text.ClockP_walkQueueDynamic)
-                  00002528    0000005c     ti_freertos_config.o (.text.prvIdleTask)
-                  00002584    0000005a     libclang_rt.builtins.a : clzsi2.c.obj (.text.__clzsi2)
-                  000025de    00000002                            : aeabi_div0.c.obj (.text.__aeabi_idiv0)
-                  000025e0    00000058     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.Power_releaseDependency)
-                  00002638    00000058                        : PowerCC23X0.c.obj (.text.Power_setDependency)
-                  00002690    00000058     main_freertos.o (.text.main)
-                  000026e8    00000058     ti_freertos_config.o (.text.pthread_exit)
-                  00002740    00000058     ti_freertos_config.o (.text.vTaskStartScheduler)
-                  00002798    00000058     ti_freertos_config.o (.text.xQueueGenericCreate)
-                  000027f0    00000056     ti_freertos_config.o (.text.memalign)
-                  00002846    00000002     ti_freertos_config.o (.text.vApplicationStackOverflowHook)
-                  00002848    00000054     ti_drivers_config.o (.text.Board_shutDownExtFlash)
-                  0000289c    00000050     drivers_cc23x0r5.a : UDMALPF3.c.obj (.text.UDMALPF3_init)
-                  000028ec    00000050     ti_freertos_config.o (.text.realloc)
-                  0000293c    00000050     ti_freertos_config.o (.text.xTaskCreateStatic)
-                  0000298c    0000004e     ti_drivers_config.o (.text.Board_sendExtFlashByte)
-                  000029da    00000002     ti_freertos_portable_config.o (.text.vPortSVCHandler)
-                  000029dc    0000004c     driverlib.a : lrfd.c.obj (.text.LRFDApplyClockDependencies)
-                  00002a28    0000004c     ti_freertos_config.o (.text.__aeabi_errno_addr)
-                  00002a74    0000004c     ti_freertos_config.o (.text.removeThreadKeys)
-                  00002ac0    0000004c     ti_freertos_config.o (.text.xTaskCheckForTimeOut)
-                  00002b0c    0000004a     ti_freertos_config.o (.text.calloc)
-                  00002b56    00000002     --HOLE-- [fill = 0]
-                  00002b58    00000048     ti_freertos_config.o (.text.ClockP_construct)
-                  00002ba0    00000048     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.PowerCC23X0_hfxtAmpsettledTimeout)
-                  00002be8    00000048                        : PowerCC23X0.c.obj (.text.PowerLPF3_getHfxtAmpAdjustment)
-                  00002c30    00000048                        : RingBuf.c.obj (.text.RingBuf_put)
-                  00002c78    00000048     ti_freertos_config.o (.text.prvInsertBlockIntoFreeList)
-                  00002cc0    00000048     ti_freertos_config.o (.text.xTimerCreateTimerTask)
-                  00002d08    00000044     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2LPF3_initIO)
-                  00002d4c    00000044     ti_freertos_config.o (.text.prvSampleTimeNow)
-                  00002d90    00000044     ti_freertos_config.o (.text.vPortFree)
-                  00002dd4    00000044     ti_freertos_config.o (.text.vQueueWaitForMessageRestricted)
-                  00002e18    00000008     ti_freertos_config.o (.text.HwiP_clearInterrupt)
+                  000017d4    00000094     empty.o (.text.mainThread)
+                  00001868    00000090     ti_freertos_config.o (.text.vTaskDelete)
+                  000018f8    00000090     ti_freertos_config.o (.text.vTaskSuspend)
+                  00001988    00000090     ti_freertos_config.o (.text.xQueueGenericReset)
+                  00001a18    0000008c     ti_freertos_config.o (.text.HwiP_construct)
+                  00001aa4    0000008c     ti_freertos_config.o (.text.xTaskPriorityInherit)
+                  00001b30    00000080     ti_freertos_config.o (.text.prvAddCurrentTaskToDelayedList)
+                  00001bb0    00000080     ti_freertos_config.o (.text.vTaskSwitchContext)
+                  00001c30    0000007c     ti_freertos_config.o (.text.ClockP_startup)
+                  00001cac    0000007c     libc.a : copy_decompress_lzss.c.obj (.text:decompress:lzss)
+                  00001d28    00000078     ti_freertos_config.o (.text.ClockP_hwiCallback)
+                  00001da0    00000078     drivers_cc23x0r5.a : GPIOLPF3.c.obj (.text.GPIO_setConfigAndMux)
+                  00001e18    00000078     ti_freertos_config.o (.text.xQueueReceiveFromISR)
+                  00001e90    00000076     ti_freertos_config.o (.text.prvCopyDataToQueue)
+                  00001f06    00000002     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2LPF3_eventCallback)
+                  00001f08    00000074     ti_freertos_config.o (.text.prvUnlockQueue)
+                  00001f7c    00000070     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.PowerCC23X0_startHFXT)
+                  00001fec    00000070                        : PowerCC23X0.c.obj (.text.Power_sleep)
+                  0000205c    00000070                        : UART2LPF3.c.obj (.text.UART2Support_dmaStopTx)
+                  000020cc    00000070     ti_freertos_config.o (.text.prvInitialiseNewTask)
+                  0000213c    00000070     ti_freertos_config.o (.text.vTaskPriorityDisinheritAfterTimeout)
+                  000021ac    0000006c     ti_freertos_config.o (.text.prvCheckForValidListAndQueue)
+                  00002218    00000068     ti_freertos_config.o (.text.ClockP_start)
+                  00002280    00000064     driverlib.a : interrupt.c.obj (.text.IntSetPriority)
+                  000022e4    00000064     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2Support_dmaStopRx)
+                  00002348    00000064     ti_freertos_config.o (.text.xQueueGiveFromISR)
+                  000023ac    00000064     ti_freertos_config.o (.text.xTaskCreate)
+                  00002410    00000060     ti_freertos_config.o (.text.ClockP_stop)
+                  00002470    00000060     ti_freertos_config.o (.text.xTaskPriorityDisinherit)
+                  000024d0    0000005c     ti_freertos_config.o (.text.ClockP_walkQueueDynamic)
+                  0000252c    0000005c     ti_freertos_config.o (.text.prvIdleTask)
+                  00002588    0000005a     libclang_rt.builtins.a : clzsi2.c.obj (.text.__clzsi2)
+                  000025e2    00000002                            : aeabi_div0.c.obj (.text.__aeabi_idiv0)
+                  000025e4    00000058     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.Power_releaseDependency)
+                  0000263c    00000058                        : PowerCC23X0.c.obj (.text.Power_setDependency)
+                  00002694    00000058     main_freertos.o (.text.main)
+                  000026ec    00000058     ti_freertos_config.o (.text.pthread_exit)
+                  00002744    00000058     ti_freertos_config.o (.text.vTaskStartScheduler)
+                  0000279c    00000058     ti_freertos_config.o (.text.xQueueGenericCreate)
+                  000027f4    00000056     ti_freertos_config.o (.text.memalign)
+                  0000284a    00000002     ti_freertos_config.o (.text.vApplicationStackOverflowHook)
+                  0000284c    00000054     ti_drivers_config.o (.text.Board_shutDownExtFlash)
+                  000028a0    00000050     drivers_cc23x0r5.a : UDMALPF3.c.obj (.text.UDMALPF3_init)
+                  000028f0    00000050     ti_freertos_config.o (.text.realloc)
+                  00002940    00000050     ti_freertos_config.o (.text.xTaskCreateStatic)
+                  00002990    0000004e     ti_drivers_config.o (.text.Board_sendExtFlashByte)
+                  000029de    00000002     ti_freertos_portable_config.o (.text.vPortSVCHandler)
+                  000029e0    0000004c     driverlib.a : lrfd.c.obj (.text.LRFDApplyClockDependencies)
+                  00002a2c    0000004c     ti_freertos_config.o (.text.__aeabi_errno_addr)
+                  00002a78    0000004c     ti_freertos_config.o (.text.removeThreadKeys)
+                  00002ac4    0000004c     ti_freertos_config.o (.text.xTaskCheckForTimeOut)
+                  00002b10    0000004a     ti_freertos_config.o (.text.calloc)
+                  00002b5a    00000002     --HOLE-- [fill = 0]
+                  00002b5c    00000048     ti_freertos_config.o (.text.ClockP_construct)
+                  00002ba4    00000048     drivers_cc23x0r5.a : PowerCC23X0.c.obj (.text.PowerCC23X0_hfxtAmpsettledTimeout)
+                  00002bec    00000048                        : PowerCC23X0.c.obj (.text.PowerLPF3_getHfxtAmpAdjustment)
+                  00002c34    00000048                        : RingBuf.c.obj (.text.RingBuf_put)
+                  00002c7c    00000048     ti_freertos_config.o (.text.prvInsertBlockIntoFreeList)
+                  00002cc4    00000048     ti_freertos_config.o (.text.xTimerCreateTimerTask)
+                  00002d0c    00000044     drivers_cc23x0r5.a : UART2LPF3.c.obj (.text.UART2LPF3_initIO)
+                  00002d50    00000044     ti_freertos_config.o (.text.prvSampleTimeNow)
+                  00002d94    00000044     ti_freertos_config.o (.text.vPortFree)
+                  00002dd8    00000044     ti_freertos_config.o (.text.vQueueWaitForMessageRestricted)
+                  00002e1c    00000004     ti_freertos_config.o (.text.ClockP_getSystemTickPeriod)
                   00002e20    00000044     ti_freertos_portable_config.o (.text.xPortPendSVHandler)
                   00002e64    00000040     ti_freertos_config.o (.text.prvProcessExpiredTimer)
                   00002ea4    00000040     libclang_rt.builtins.a : aeabi_uidivmod.S.obj (.text)
@@ -167,7 +167,7 @@ section   page    origin      length       input sections
                   000032a0    00000034     drivers_cc23x0r5.a : UDMALPF3.c.obj (.text.UDMALPF3_postNotifyFxn)
                   000032d4    00000034     ti_freertos_config.o (.text.eTaskConfirmSleepModeStatus)
                   00003308    00000034     ti_freertos_config.o (.text.prvGetExpectedIdleTime)
-                  0000333c    00000004     ti_freertos_config.o (.text.ClockP_getSystemTickPeriod)
+                  0000333c    00000004     ti_freertos_config.o (.text.Exception_handlerSpin)
                   00003340    00000034     ti_freertos_portable_config.o (.text.vPortStartFirstTask)
                   00003374    00000030     drivers_cc23x0r5.a : GPIO.c.obj (.text.GPIO_resetConfig)
                   000033a4    00000030     driverlib.a : interrupt.c.obj (.text.IntIsEnabled)
@@ -273,51 +273,51 @@ section   page    origin      length       input sections
                   00003ec0    0000000c                        : PowerCC23X0.c.obj (.text.Power_getConstraintMask)
                   00003ecc    0000000a                        : GPIOLPF3.c.obj (.text.GPIO_setConfig)
                   00003ed6    0000000a     ti_freertos_config.o (.text.HwiP_interruptsEnabled)
-                  00003ee0    00000008     ti_freertos_config.o (.text.HwiP_enableInterrupt)
-                  00003ee8    00000008     ti_freertos_config.o (.text.aligned_alloc)
-                  00003ef0    00000008     ti_freertos_portable_config.o (.text.ulSetInterruptMaskFromISR)
-                  00003ef8    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
-                  00003f00    00000006     driverlib.a : cpu.c.obj (.text.CPUDelay)
-                  00003f06    00000006     ti_freertos_config.o (.text.pthread_attr_setstacksize)
-                  00003f0c    00000006     ti_freertos_portable_config.o (.text.vClearInterruptMaskFromISR)
-                  00003f12    00000006     libc.a : exit.c.obj (.text:abort)
-                  00003f18    00000004     ti_freertos_config.o (.text.Exception_handlerSpin)
-                  00003f1c    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
-                  00003f20    00000004     ti_freertos_config.o (.text.OUTLINED_FUNCTION_1)
-                  00003f24    00000010     ti_freertos_config.o (.tramp.prvUnlockQueue.1)
-                  00003f34    00000004     drivers_cc23x0r5.a : RingBuf.c.obj (.text.RingBuf_getCount)
-                  00003f38    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
+                  00003ee0    00000008     ti_freertos_config.o (.text.HwiP_clearInterrupt)
+                  00003ee8    00000008     ti_freertos_config.o (.text.HwiP_enableInterrupt)
+                  00003ef0    00000008     ti_freertos_config.o (.text.aligned_alloc)
+                  00003ef8    00000008     ti_freertos_portable_config.o (.text.ulSetInterruptMaskFromISR)
+                  00003f00    00000008     libclang_rt.builtins.a : aeabi_memcpy.S.obj (.text)
+                  00003f08    00000006     driverlib.a : cpu.c.obj (.text.CPUDelay)
+                  00003f0e    00000006     ti_freertos_config.o (.text.pthread_attr_setstacksize)
+                  00003f14    00000006     ti_freertos_portable_config.o (.text.vClearInterruptMaskFromISR)
+                  00003f1a    00000006     libc.a : exit.c.obj (.text:abort)
+                  00003f20    00000004     libsysbm.a : hostexit.c.obj (.text.HOSTexit)
+                  00003f24    00000004     ti_freertos_config.o (.text.OUTLINED_FUNCTION_1)
+                  00003f28    00000010     ti_freertos_config.o (.tramp.prvUnlockQueue.1)
+                  00003f38    00000004     drivers_cc23x0r5.a : RingBuf.c.obj (.text.RingBuf_getCount)
+                  00003f3c    00000004     libc.a : pre_init.c.obj (.text._system_pre_init)
 
-.rodata    0    00003f3c    000000fa     
-                  00003f3c    00000060     ti_drivers_config.o (.rodata.UART2LPF3_hwAttrs)
-                  00003f9c    00000024     drivers_cc23x0r5.a : UART2.c.obj (.rodata.UART2_defaultParams)
-                  00003fc0    00000014     ti_freertos_config.o (.rodata.defaultPthreadAttrs)
-                  00003fd4    00000010     ti_drivers_config.o (.rodata.GPIO_config)
-                  00003fe4    0000000c     ti_freertos_config.o (.rodata.ClockP_defaultParams)
-                  00003ff0    0000000c     ti_drivers_config.o (.rodata.PowerCC23X0_config)
-                  00003ffc    00000008     ti_drivers_config.o (.rodata.UART2_config)
-                  00004004    00000008     ti_freertos_config.o (.rodata.str1.11002151636642979899.1)
-                  0000400c    00000005     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.parityType)
-                  00004011    00000005     ti_freertos_config.o (.rodata.str1.13660065704373571845.1)
-                  00004016    00000005     ti_freertos_config.o (.rodata.sysTimerResolutionShift)
-                  0000401b    00000001     ti_drivers_config.o (.rodata.GPIO_pinLowerBound)
-                  0000401c    00000004     ti_freertos_config.o (.rodata.TimestampP_nativeFormat32)
-                  00004020    00000004     ti_freertos_config.o (.rodata.TimestampP_nativeFormat64)
-                  00004024    00000004     ti_drivers_config.o (.rodata.UDMALPF3_config)
-                  00004028    00000004     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.cst4)
-                  0000402c    00000004     ti_freertos_config.o (.rodata.uxTopUsedPriority)
-                  00004030    00000002     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.stopBits)
-                  00004032    00000002     ti_freertos_config.o (.rodata.str1.14936075829247396542.1)
-                  00004034    00000001     ti_drivers_config.o (.rodata.GPIO_pinUpperBound)
-                  00004035    00000001     ti_drivers_config.o (.rodata.UART2_count)
+.rodata    0    00003f40    000000fa     
+                  00003f40    00000060     ti_drivers_config.o (.rodata.UART2LPF3_hwAttrs)
+                  00003fa0    00000024     drivers_cc23x0r5.a : UART2.c.obj (.rodata.UART2_defaultParams)
+                  00003fc4    00000014     ti_freertos_config.o (.rodata.defaultPthreadAttrs)
+                  00003fd8    00000010     ti_drivers_config.o (.rodata.GPIO_config)
+                  00003fe8    0000000c     ti_freertos_config.o (.rodata.ClockP_defaultParams)
+                  00003ff4    0000000c     ti_drivers_config.o (.rodata.PowerCC23X0_config)
+                  00004000    00000008     ti_drivers_config.o (.rodata.UART2_config)
+                  00004008    00000008     ti_freertos_config.o (.rodata.str1.11002151636642979899.1)
+                  00004010    00000005     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.parityType)
+                  00004015    00000005     ti_freertos_config.o (.rodata.str1.13660065704373571845.1)
+                  0000401a    00000005     ti_freertos_config.o (.rodata.sysTimerResolutionShift)
+                  0000401f    00000001     ti_drivers_config.o (.rodata.GPIO_pinLowerBound)
+                  00004020    00000004     ti_freertos_config.o (.rodata.TimestampP_nativeFormat32)
+                  00004024    00000004     ti_freertos_config.o (.rodata.TimestampP_nativeFormat64)
+                  00004028    00000004     ti_drivers_config.o (.rodata.UDMALPF3_config)
+                  0000402c    00000004     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.cst4)
+                  00004030    00000004     ti_freertos_config.o (.rodata.uxTopUsedPriority)
+                  00004034    00000002     drivers_cc23x0r5.a : UART2LPF3.c.obj (.rodata.stopBits)
+                  00004036    00000002     ti_freertos_config.o (.rodata.str1.14936075829247396542.1)
+                  00004038    00000001     ti_drivers_config.o (.rodata.GPIO_pinUpperBound)
+                  00004039    00000001     ti_drivers_config.o (.rodata.UART2_count)
 
-.cinit     0    00004038    00000084     
-                  00004038    00000040     (.cinit..data.load) [load image, compression = lzss]
-                  00004078    0000000c     (__TI_handler_table)
-                  00004084    00000008     (.cinit..TI.bound:dmaChannel0ControlTableEntry.load) [load image, compression = zero_init]
-                  0000408c    00000008     (.cinit..TI.bound:dmaChannel1ControlTableEntry.load) [load image, compression = zero_init]
-                  00004094    00000008     (.cinit..bss.load) [load image, compression = zero_init]
-                  0000409c    00000020     (__TI_cinit_table)
+.cinit     0    0000403c    00000084     
+                  0000403c    00000040     (.cinit..data.load) [load image, compression = lzss]
+                  0000407c    0000000c     (__TI_handler_table)
+                  00004088    00000008     (.cinit..TI.bound:dmaChannel0ControlTableEntry.load) [load image, compression = zero_init]
+                  00004090    00000008     (.cinit..TI.bound:dmaChannel1ControlTableEntry.load) [load image, compression = zero_init]
+                  00004098    00000008     (.cinit..bss.load) [load image, compression = zero_init]
+                  000040a0    00000020     (__TI_cinit_table)
 
 .init_array 
 *          0    00000000    00000000     UNINITIALIZED
@@ -405,10 +405,10 @@ MODULE SUMMARY
        Module                          code    ro data   rw data
        ------                          ----    -------   -------
     .\
-       empty.o                         168     0         116    
+       empty.o                         172     0         116    
        main_freertos.o                 88      0         0      
     +--+-------------------------------+-------+---------+---------+
-       Total:                          256     0         116    
+       Total:                          260     0         116    
                                                                 
     .\syscfg\
        ti_freertos_config.o            8098    204       10529  
@@ -474,21 +474,21 @@ MODULE SUMMARY
        Stack:                          0       0         2048   
        Linker Generated:               0       132       0      
     +--+-------------------------------+-------+---------+---------+
-       Grand Total:                    16032   2570      13948  
+       Grand Total:                    16036   2570      13948  
 
 
 LINKER GENERATED COPY TABLES
 
-__TI_cinit_table @ 0000409c records: 4, size/record: 8, table size: 32
-	.data: load addr=00004038, load size=00000040 bytes, run addr=20000000, run size=00000358 bytes, compression=lzss
-	.TI.bound:dmaChannel0ControlTableEntry: load addr=00004084, load size=00000008 bytes, run addr=20000400, run size=00000010 bytes, compression=zero_init
-	.TI.bound:dmaChannel1ControlTableEntry: load addr=0000408c, load size=00000008 bytes, run addr=20000410, run size=00000010 bytes, compression=zero_init
-	.bss: load addr=00004094, load size=00000008 bytes, run addr=20000420, run size=00002a7c bytes, compression=zero_init
+__TI_cinit_table @ 000040a0 records: 4, size/record: 8, table size: 32
+	.data: load addr=0000403c, load size=00000040 bytes, run addr=20000000, run size=00000358 bytes, compression=lzss
+	.TI.bound:dmaChannel0ControlTableEntry: load addr=00004088, load size=00000008 bytes, run addr=20000400, run size=00000010 bytes, compression=zero_init
+	.TI.bound:dmaChannel1ControlTableEntry: load addr=00004090, load size=00000008 bytes, run addr=20000410, run size=00000010 bytes, compression=zero_init
+	.bss: load addr=00004098, load size=00000008 bytes, run addr=20000420, run size=00002a7c bytes, compression=zero_init
 
 
 LINKER GENERATED HANDLER TABLE
 
-__TI_handler_table @ 00004078 records: 3, size/record: 4, table size: 12
+__TI_handler_table @ 0000407c records: 3, size/record: 4, table size: 12
 	index: 0, handler: __TI_decompress_lzss
 	index: 1, handler: __TI_decompress_none
 	index: 2, handler: __TI_zero_init
@@ -500,7 +500,7 @@ callee name               trampoline name
    callee addr  tramp addr   call addr  call info
 --------------  -----------  ---------  ----------------
 prvUnlockQueue            $Tramp$TT$L$PI$$prvUnlockQueue
-   00001f05     00003f24     00003f22   ti_freertos_config.o (.text.OUTLINED_FUNCTION_1)
+   00001f09     00003f28     00003f26   ti_freertos_config.o (.text.OUTLINED_FUNCTION_1)
 
 [1 trampolines]
 [1 trampoline calls]
@@ -519,41 +519,41 @@ address   name
 -------   ----                                             
 00003491  Board_init                                       
 0000057b  Board_initHook                                   
-0000298d  Board_sendExtFlashByte                           
-00002849  Board_shutDownExtFlash                           
+00002991  Board_sendExtFlashByte                           
+0000284d  Board_shutDownExtFlash                           
 0000319d  Board_wakeUpExtFlash                             
-00003f1c  C$$EXIT                                          
-00003f01  CPUDelay                                         
-00002b59  ClockP_construct                                 
+00003f20  C$$EXIT                                          
+00003f09  CPUDelay                                         
+00002b5d  ClockP_construct                                 
 00003da9  ClockP_getCpuFreq                                
-0000333d  ClockP_getSystemTickPeriod                       
+00002e1d  ClockP_getSystemTickPeriod                       
 00003c51  ClockP_setFunc                                   
-00002215  ClockP_start                                     
-00001c2d  ClockP_startup                                   
-0000240d  ClockP_stop                                      
-000024cd  ClockP_walkQueueDynamic                          
+00002219  ClockP_start                                     
+00001c31  ClockP_startup                                   
+00002411  ClockP_stop                                      
+000024d1  ClockP_walkQueueDynamic                          
 00003aa9  EVTSVTConfigureDma                               
 00003ea9  EVTSVTConfigureEvent                             
-00003f19  Exception_handlerSpin                            
-00003fd4  GPIO_config                                      
+0000333d  Exception_handlerSpin                            
+00003fd8  GPIO_config                                      
 00003cd5  GPIO_disableInt                                  
 0000304d  GPIO_hwiIntFxn                                   
 000011b1  GPIO_init                                        
-0000401b  GPIO_pinLowerBound                               
-00004034  GPIO_pinUpperBound                               
+0000401f  GPIO_pinLowerBound                               
+00004038  GPIO_pinUpperBound                               
 00003375  GPIO_resetConfig                                 
 00003ac5  GPIO_setCallback                                 
 00003ecd  GPIO_setConfig                                   
-00001d9d  GPIO_setConfigAndMux                             
+00001da1  GPIO_setConfigAndMux                             
 00003db9  GPIO_toggle                                      
 00003ce9  GPIO_write                                       
-00003f1d  HOSTexit                                         
+00003f21  HOSTexit                                         
 00003dc9  HwiP_Params_init                                 
-00002e19  HwiP_clearInterrupt                              
-00001a15  HwiP_construct                                   
+00003ee1  HwiP_clearInterrupt                              
+00001a19  HwiP_construct                                   
 0000386d  HwiP_disable                                     
 0000361d  HwiP_dispatch                                    
-00003ee1  HwiP_enableInterrupt                             
+00003ee9  HwiP_enableInterrupt                             
 00003ed7  HwiP_interruptsEnabled                           
 00003ae1  HwiP_restore                                     
 00003c67  HwiP_setFunc                                     
@@ -563,20 +563,20 @@ address   name
 0000366d  IntEnable                                        
 000033a5  IntIsEnabled                                     
 000034bd  IntRegister                                      
-0000227d  IntSetPriority                                   
-000029dd  LRFDApplyClockDependencies                       
+00002281  IntSetPriority                                   
+000029e1  LRFDApplyClockDependencies                       
 00003afd  LRFDReleaseClockDependency                       
 00003b19  LRFDSetClockDependency                           
 00003cfd  List_clearList                                   
 00003891  List_put                                         
 00003695  Math_divideBy1000                                
 00003b35  PTLS_taskDeleteHook                              
-00003ff0  PowerCC23X0_config                               
+00003ff4  PowerCC23X0_config                               
 00003dd9  PowerCC23X0_doWFI                                
 000031d1  PowerCC23X0_notify                               
 00000d15  PowerCC23X0_standbyPolicy                        
 000039ad  PowerLPF3_adjustHfxtAmp                          
-00002be9  PowerLPF3_getHfxtAmpAdjustment                   
+00002bed  PowerLPF3_getHfxtAmpAdjustment                   
 00003515  PowerLPF3_isLfincFilterAllowingStandby           
 00002ee5  PowerLPF3_selectLFXT                             
 00001731  PowerLPF3_sleep                                  
@@ -586,15 +586,15 @@ address   name
 00000ef9  Power_init                                       
 000036e5  Power_registerNotify                             
 00003205  Power_releaseConstraint                          
-000025e1  Power_releaseDependency                          
+000025e5  Power_releaseDependency                          
 00003541  Power_setConstraint                              
-00002639  Power_setDependency                              
-00001fe9  Power_sleep                                      
+0000263d  Power_setDependency                              
+00001fed  Power_sleep                                      
 00003e39  RingBuf_construct                                
 00003405  RingBuf_getConsume                               
-00003f35  RingBuf_getCount                                 
+00003f39  RingBuf_getCount                                 
 000037fd  RingBuf_getPointer                               
-00002c31  RingBuf_put                                      
+00002c35  RingBuf_put                                      
 00002fd5  RingBuf_putAdvance                               
 00003239  RingBuf_putPointer                               
 00003435  SemaphoreP_constructBinary                       
@@ -603,23 +603,23 @@ address   name
 0000356d  SetupTrimDevice                                  
 00003d85  TI_memcpy_small                                  
 00003e9b  TI_memset_small                                  
-0000401c  TimestampP_nativeFormat32                        
+00004020  TimestampP_nativeFormat32                        
 90000004  TimestampP_nativeFormat32_copy                   
-00004020  TimestampP_nativeFormat64                        
+00004024  TimestampP_nativeFormat64                        
 90000000  TimestampP_nativeFormat64_copy                   
 20002820  UART2LPF3_objects                                
 00003e47  UART2Support_disableTx                           
 00001361  UART2Support_dmaStartRx                          
 00001509  UART2Support_dmaStartTx                          
-000022e1  UART2Support_dmaStopRx                           
-00002059  UART2Support_dmaStopTx                           
+000022e5  UART2Support_dmaStopRx                           
+0000205d  UART2Support_dmaStopTx                           
 00003e55  UART2Support_enableTx                            
 00003a6d  UART2Support_sendData                            
 00003e63  UART2Support_txDone                              
 00003de9  UART2_Params_init                                
-00003ffc  UART2_config                                     
-00004035  UART2_count                                      
-00003f9c  UART2_defaultParams                              
+00004000  UART2_config                                     
+00004039  UART2_count                                      
+00003fa0  UART2_defaultParams                              
 000002a5  UART2_open                                       
 00003e71  UART2_write                                      
 00003b89  UART2_writeTimeout                               
@@ -627,8 +627,8 @@ address   name
 00000915  UART2_writeTimeoutNonblocking                    
 00003823  UARTConfigSetExpClk                              
 00003b51  UARTDisable                                      
-00004024  UDMALPF3_config                                  
-0000289d  UDMALPF3_init                                    
+00004028  UDMALPF3_config                                  
+000028a1  UDMALPF3_init                                    
 20009000  __STACK_END                                      
 00000800  __STACK_SIZE                                     
 00000000  __TI_ATRegion0_region_sz                         
@@ -640,35 +640,35 @@ address   name
 00000000  __TI_ATRegion2_region_sz                         
 00000000  __TI_ATRegion2_src_addr                          
 00000000  __TI_ATRegion2_trg_addr                          
-0000409c  __TI_CINIT_Base                                  
-000040bc  __TI_CINIT_Limit                                 
-000040bc  __TI_CINIT_Warm                                  
-00004078  __TI_Handler_Table_Base                          
-00004084  __TI_Handler_Table_Limit                         
+000040a0  __TI_CINIT_Base                                  
+000040c0  __TI_CINIT_Limit                                 
+000040c0  __TI_CINIT_Warm                                  
+0000407c  __TI_Handler_Table_Base                          
+00004088  __TI_Handler_Table_Limit                         
 00002f99  __TI_auto_init_nobinit_nopinit                   
-00001ca9  __TI_decompress_lzss                             
+00001cad  __TI_decompress_lzss                             
 00003d97  __TI_decompress_none                             
 ffffffff  __TI_pprof_out_hndl                              
 ffffffff  __TI_prof_data_size                              
 ffffffff  __TI_prof_data_start                             
 00000000  __TI_static_base__                               
 00003e29  __TI_zero_init                                   
-00002a29  __aeabi_errno_addr                               
-000025df  __aeabi_idiv0                                    
+00002a2d  __aeabi_errno_addr                               
+000025e3  __aeabi_idiv0                                    
 00003945  __aeabi_lmul                                     
 00003bb3  __aeabi_memclr                                   
 00003bb3  __aeabi_memclr4                                  
 00003bb3  __aeabi_memclr8                                  
-00003ef9  __aeabi_memcpy                                   
-00003ef9  __aeabi_memcpy4                                  
-00003ef9  __aeabi_memcpy8                                  
+00003f01  __aeabi_memcpy                                   
+00003f01  __aeabi_memcpy4                                  
+00003f01  __aeabi_memcpy8                                  
 00003ba5  __aeabi_memset                                   
 00003ba5  __aeabi_memset4                                  
 00003ba5  __aeabi_memset8                                  
 00002ea5  __aeabi_uidiv                                    
 00002ea5  __aeabi_uidivmod                                 
 ffffffff  __binit__                                        
-00002585  __clzsi2                                         
+00002589  __clzsi2                                         
 UNDEFED   __mpu_init                                       
 00003945  __muldi3                                         
 00003011  __muldsi3                                        
@@ -679,11 +679,11 @@ UNDEFED   __mpu_init
 20000000  __stop___llvm_prf_cnts                           
 000037d5  _c_int00_noargs                                  
 UNDEFED   _system_post_cinit                               
-00003f39  _system_pre_init                                 
-00003f13  abort                                            
-00003ee9  aligned_alloc                                    
+00003f3d  _system_pre_init                                 
+00003f1b  abort                                            
+00003ef1  aligned_alloc                                    
 ffffffff  binit                                            
-00002b0d  calloc                                           
+00002b11  calloc                                           
 4e020000  ccfg                                             
 20002e44  clockHwi                                         
 000032d5  eTaskConfirmSleepModeStatus                      
@@ -694,26 +694,26 @@ ffffffff  binit
 20000334  hex_logger_test_logger                           
 20002d84  hex_logger_test_logger_buffer                    
 000038d9  localProgramStart                                
-00002691  main                                             
+00002695  main                                             
 000017d5  mainThread                                       
 000030bd  malloc                                           
-000027f1  memalign                                         
+000027f5  memalign                                         
 00003d11  pthread_attr_init                                
 00003e8d  pthread_attr_setdetachstate                      
 00003d25  pthread_attr_setschedparam                       
-00003f07  pthread_attr_setstacksize                        
+00003f0f  pthread_attr_setstacksize                        
 00001289  pthread_create                                   
-000026e9  pthread_exit                                     
+000026ed  pthread_exit                                     
 00003e09  pthread_self                                     
 00001435  pvPortMalloc                                     
 00003bf1  pvTaskIncrementMutexHeldCount                    
 20000350  pxCurrentTCB                                     
 0000375d  pxPortInitialiseStack                            
-000028ed  realloc                                          
+000028f1  realloc                                          
 00003e19  resetISR                                         
 00000000  resetVectors                                     
 000035c5  sleep                                            
-00004016  sysTimerResolutionShift                          
+0000401a  sysTimerResolutionShift                          
 4e020000  ti_utils_build_GenMap_sym_CRC_CCFG_BOOT_CFG_begin
 4e02000b  ti_utils_build_GenMap_sym_CRC_CCFG_BOOT_CFG_end  
 4e0207d0  ti_utils_build_GenMap_sym_CRC_CCFG_DEBUG_begin   
@@ -726,52 +726,52 @@ ffffffff  binit
 20002e98  uartHandle                                       
 20002dc4  uartParams                                       
 00003c09  uart_send                                        
-00003ef1  ulSetInterruptMaskFromISR                        
+00003ef9  ulSetInterruptMaskFromISR                        
 00003a0d  uxListRemove                                     
-0000402c  uxTopUsedPriority                                
-00002847  vApplicationStackOverflowHook                    
-00003f0d  vClearInterruptMaskFromISR                       
+00004030  uxTopUsedPriority                                
+0000284b  vApplicationStackOverflowHook                    
+00003f15  vClearInterruptMaskFromISR                       
 00003463  vListInsert                                      
 00003cbf  vListInsertEnd                                   
 00003c21  vPortEnterCritical                               
 00003d4d  vPortExitCritical                                
-00002d91  vPortFree                                        
-000029db  vPortSVCHandler                                  
+00002d95  vPortFree                                        
+000029df  vPortSVCHandler                                  
 00003785  vPortSetupTimerInterrupt                         
 00003c39  vPortYield                                       
 00003d73  vQueueDelete                                     
-00002dd5  vQueueWaitForMessageRestricted                   
+00002dd9  vQueueWaitForMessageRestricted                   
 000037ad  vTaskDelay                                       
-00001865  vTaskDelete                                      
+00001869  vTaskDelete                                      
 00003b6d  vTaskPlaceOnEventList                            
 00002f5d  vTaskPlaceOnEventListRestricted                  
-00002139  vTaskPriorityDisinheritAfterTimeout              
+0000213d  vTaskPriorityDisinheritAfterTimeout              
 00003a2d  vTaskSetApplicationTaskTag                       
-00002741  vTaskStartScheduler                              
+00002745  vTaskStartScheduler                              
 000035f1  vTaskStepTick                                    
-000018f5  vTaskSuspend                                     
-00001bad  vTaskSwitchContext                               
+000018f9  vTaskSuspend                                     
+00001bb1  vTaskSwitchContext                               
 00002e21  xPortPendSVHandler                               
 0000312d  xPortStartScheduler                              
 00003921  xPortSysTickHandler                              
-00002799  xQueueGenericCreate                              
+0000279d  xQueueGenericCreate                              
 00003165  xQueueGenericCreateStatic                        
-00001985  xQueueGenericReset                               
+00001989  xQueueGenericReset                               
 00000fe5  xQueueGenericSend                                
-00002345  xQueueGiveFromISR                                
+00002349  xQueueGiveFromISR                                
 000010cd  xQueueReceive                                    
-00001e15  xQueueReceiveFromISR                             
+00001e19  xQueueReceiveFromISR                             
 000006c9  xQueueSemaphoreTake                              
-00002ac1  xTaskCheckForTimeOut                             
-000023a9  xTaskCreate                                      
-0000293d  xTaskCreateStatic                                
+00002ac5  xTaskCheckForTimeOut                             
+000023ad  xTaskCreate                                      
+00002941  xTaskCreateStatic                                
 00003a4d  xTaskGetApplicationTaskTag                       
 00000c1d  xTaskIncrementTick                               
-0000246d  xTaskPriorityDisinherit                          
-00001aa1  xTaskPriorityInherit                             
+00002471  xTaskPriorityDisinherit                          
+00001aa5  xTaskPriorityInherit                             
 000015d9  xTaskRemoveFromEventList                         
 00000e09  xTaskResumeAll                                   
-00002cc1  xTimerCreateTimerTask                            
+00002cc5  xTimerCreateTimerTask                            
 
 
 GLOBAL SYMBOLS: SORTED BY Symbol Address 
@@ -809,54 +809,54 @@ address   name
 000015d9  xTaskRemoveFromEventList                         
 00001731  PowerLPF3_sleep                                  
 000017d5  mainThread                                       
-00001865  vTaskDelete                                      
-000018f5  vTaskSuspend                                     
-00001985  xQueueGenericReset                               
-00001a15  HwiP_construct                                   
-00001aa1  xTaskPriorityInherit                             
-00001bad  vTaskSwitchContext                               
-00001c2d  ClockP_startup                                   
-00001ca9  __TI_decompress_lzss                             
-00001d9d  GPIO_setConfigAndMux                             
-00001e15  xQueueReceiveFromISR                             
-00001fe9  Power_sleep                                      
-00002059  UART2Support_dmaStopTx                           
-00002139  vTaskPriorityDisinheritAfterTimeout              
-00002215  ClockP_start                                     
-0000227d  IntSetPriority                                   
-000022e1  UART2Support_dmaStopRx                           
-00002345  xQueueGiveFromISR                                
-000023a9  xTaskCreate                                      
-0000240d  ClockP_stop                                      
-0000246d  xTaskPriorityDisinherit                          
-000024cd  ClockP_walkQueueDynamic                          
-00002585  __clzsi2                                         
-000025df  __aeabi_idiv0                                    
-000025e1  Power_releaseDependency                          
-00002639  Power_setDependency                              
-00002691  main                                             
-000026e9  pthread_exit                                     
-00002741  vTaskStartScheduler                              
-00002799  xQueueGenericCreate                              
-000027f1  memalign                                         
-00002847  vApplicationStackOverflowHook                    
-00002849  Board_shutDownExtFlash                           
-0000289d  UDMALPF3_init                                    
-000028ed  realloc                                          
-0000293d  xTaskCreateStatic                                
-0000298d  Board_sendExtFlashByte                           
-000029db  vPortSVCHandler                                  
-000029dd  LRFDApplyClockDependencies                       
-00002a29  __aeabi_errno_addr                               
-00002ac1  xTaskCheckForTimeOut                             
-00002b0d  calloc                                           
-00002b59  ClockP_construct                                 
-00002be9  PowerLPF3_getHfxtAmpAdjustment                   
-00002c31  RingBuf_put                                      
-00002cc1  xTimerCreateTimerTask                            
-00002d91  vPortFree                                        
-00002dd5  vQueueWaitForMessageRestricted                   
-00002e19  HwiP_clearInterrupt                              
+00001869  vTaskDelete                                      
+000018f9  vTaskSuspend                                     
+00001989  xQueueGenericReset                               
+00001a19  HwiP_construct                                   
+00001aa5  xTaskPriorityInherit                             
+00001bb1  vTaskSwitchContext                               
+00001c31  ClockP_startup                                   
+00001cad  __TI_decompress_lzss                             
+00001da1  GPIO_setConfigAndMux                             
+00001e19  xQueueReceiveFromISR                             
+00001fed  Power_sleep                                      
+0000205d  UART2Support_dmaStopTx                           
+0000213d  vTaskPriorityDisinheritAfterTimeout              
+00002219  ClockP_start                                     
+00002281  IntSetPriority                                   
+000022e5  UART2Support_dmaStopRx                           
+00002349  xQueueGiveFromISR                                
+000023ad  xTaskCreate                                      
+00002411  ClockP_stop                                      
+00002471  xTaskPriorityDisinherit                          
+000024d1  ClockP_walkQueueDynamic                          
+00002589  __clzsi2                                         
+000025e3  __aeabi_idiv0                                    
+000025e5  Power_releaseDependency                          
+0000263d  Power_setDependency                              
+00002695  main                                             
+000026ed  pthread_exit                                     
+00002745  vTaskStartScheduler                              
+0000279d  xQueueGenericCreate                              
+000027f5  memalign                                         
+0000284b  vApplicationStackOverflowHook                    
+0000284d  Board_shutDownExtFlash                           
+000028a1  UDMALPF3_init                                    
+000028f1  realloc                                          
+00002941  xTaskCreateStatic                                
+00002991  Board_sendExtFlashByte                           
+000029df  vPortSVCHandler                                  
+000029e1  LRFDApplyClockDependencies                       
+00002a2d  __aeabi_errno_addr                               
+00002ac5  xTaskCheckForTimeOut                             
+00002b11  calloc                                           
+00002b5d  ClockP_construct                                 
+00002bed  PowerLPF3_getHfxtAmpAdjustment                   
+00002c35  RingBuf_put                                      
+00002cc5  xTimerCreateTimerTask                            
+00002d95  vPortFree                                        
+00002dd9  vQueueWaitForMessageRestricted                   
+00002e1d  ClockP_getSystemTickPeriod                       
 00002e21  xPortPendSVHandler                               
 00002ea5  __aeabi_uidiv                                    
 00002ea5  __aeabi_uidivmod                                 
@@ -876,7 +876,7 @@ address   name
 00003239  RingBuf_putPointer                               
 0000326d  SemaphoreP_pend                                  
 000032d5  eTaskConfirmSleepModeStatus                      
-0000333d  ClockP_getSystemTickPeriod                       
+0000333d  Exception_handlerSpin                            
 00003375  GPIO_resetConfig                                 
 000033a5  IntIsEnabled                                     
 000033d5  Power_getDependencyCount                         
@@ -968,38 +968,38 @@ address   name
 00003ec1  Power_getConstraintMask                          
 00003ecd  GPIO_setConfig                                   
 00003ed7  HwiP_interruptsEnabled                           
-00003ee1  HwiP_enableInterrupt                             
-00003ee9  aligned_alloc                                    
-00003ef1  ulSetInterruptMaskFromISR                        
-00003ef9  __aeabi_memcpy                                   
-00003ef9  __aeabi_memcpy4                                  
-00003ef9  __aeabi_memcpy8                                  
-00003f01  CPUDelay                                         
-00003f07  pthread_attr_setstacksize                        
-00003f0d  vClearInterruptMaskFromISR                       
-00003f13  abort                                            
-00003f19  Exception_handlerSpin                            
-00003f1c  C$$EXIT                                          
-00003f1d  HOSTexit                                         
-00003f35  RingBuf_getCount                                 
-00003f39  _system_pre_init                                 
-00003f9c  UART2_defaultParams                              
-00003fd4  GPIO_config                                      
-00003ff0  PowerCC23X0_config                               
-00003ffc  UART2_config                                     
-00004016  sysTimerResolutionShift                          
-0000401b  GPIO_pinLowerBound                               
-0000401c  TimestampP_nativeFormat32                        
-00004020  TimestampP_nativeFormat64                        
-00004024  UDMALPF3_config                                  
-0000402c  uxTopUsedPriority                                
-00004034  GPIO_pinUpperBound                               
-00004035  UART2_count                                      
-00004078  __TI_Handler_Table_Base                          
-00004084  __TI_Handler_Table_Limit                         
-0000409c  __TI_CINIT_Base                                  
-000040bc  __TI_CINIT_Limit                                 
-000040bc  __TI_CINIT_Warm                                  
+00003ee1  HwiP_clearInterrupt                              
+00003ee9  HwiP_enableInterrupt                             
+00003ef1  aligned_alloc                                    
+00003ef9  ulSetInterruptMaskFromISR                        
+00003f01  __aeabi_memcpy                                   
+00003f01  __aeabi_memcpy4                                  
+00003f01  __aeabi_memcpy8                                  
+00003f09  CPUDelay                                         
+00003f0f  pthread_attr_setstacksize                        
+00003f15  vClearInterruptMaskFromISR                       
+00003f1b  abort                                            
+00003f20  C$$EXIT                                          
+00003f21  HOSTexit                                         
+00003f39  RingBuf_getCount                                 
+00003f3d  _system_pre_init                                 
+00003fa0  UART2_defaultParams                              
+00003fd8  GPIO_config                                      
+00003ff4  PowerCC23X0_config                               
+00004000  UART2_config                                     
+0000401a  sysTimerResolutionShift                          
+0000401f  GPIO_pinLowerBound                               
+00004020  TimestampP_nativeFormat32                        
+00004024  TimestampP_nativeFormat64                        
+00004028  UDMALPF3_config                                  
+00004030  uxTopUsedPriority                                
+00004038  GPIO_pinUpperBound                               
+00004039  UART2_count                                      
+0000407c  __TI_Handler_Table_Base                          
+00004088  __TI_Handler_Table_Limit                         
+000040a0  __TI_CINIT_Base                                  
+000040c0  __TI_CINIT_Limit                                 
+000040c0  __TI_CINIT_Warm                                  
 20000000  __start___llvm_prf_bits                          
 20000000  __start___llvm_prf_cnts                          
 20000000  __stop___llvm_prf_bits                           

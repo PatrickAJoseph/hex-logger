@@ -3,6 +3,7 @@
 #define __HEX_LOGGER_H__
 
 #include <stdint.h>
+#include <debug_symbols.h>
 
 #ifndef HEX_LOGGER_BUFFER_SIZE
 #define HEX_LOGGER_BUFFER_SIZE      (64U)
@@ -69,5 +70,27 @@ do {                                                                            
     HEX_LOGGER_FOOTER(_name);                                                               \
     HEX_LOGGER_SEND_PACKET(_name);                                                          \
 }while(0);
+
+#define HEX_LOGGER_DEBUG_SYMBOL_INDEX(_param)   \
+    DEBUG_SYMBOL_##_param##_index
+
+#define HEX_LOGGER_DEBUG_SYMBOL_TYPE(_param)    \
+    DEBUG_SYMBOL_##_param##_type
+
+#define HEX_LOGGER_DEBRACKET(...) __VA_ARGS__
+
+#define HEX_LOGGER_CONCAT(a, b) HEX_LOGGER_CONCAT_IMPL(a, b)
+#define HEX_LOGGER_CONCAT_IMPL(a, b) a##b
+
+#define HEX_LOGGER_SEND(_name, _level, _file, _param, _value) \
+    HEX_LOGGER_SEND_IMPL(HEX_LOGGER_DEBUG_SYMBOL_TYPE(_param), \
+                         _name, _level, _file, \
+                         HEX_LOGGER_DEBUG_SYMBOL_INDEX(_param), _value)
+
+#define HEX_LOGGER_SEND_IMPL(_type, _name, _level, _file, _index, _value) \
+    HEX_LOGGER_CONCAT(HEX_LOGGER_SEND_, _type) \
+    (_name, _level, _file, _index, _value)
+
+#define HEX_LOGGER_FILE_MARKER(x)           x
 
 #endif /* __HEX_LOGGER_H__ */

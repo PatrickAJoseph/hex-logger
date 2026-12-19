@@ -1,0 +1,32 @@
+debug_symbols:
+    counter_1:
+        type: u8
+        description: Unsigned 8-bit counter
+
+    counter_2:
+        type: i8
+        description: Signed 8-bit counter
+
+    counter_3:
+        type: u16
+        description: Unsigned 16-bit counter
+
+    counter_4:
+        type: i16
+        description: Signed 16-bit counter
+
+    counter_5:
+        type: u32
+        description: Unsigned 32-bit counter
+
+    counter_6:
+        type: i32
+        description: Signed 32-bit counter
+
+    counter_7:
+        type: u64
+        description: Unsigned 64-bit counter
+
+    counter_8:
+        type: i64
+        description: Signed 64-bit counter
