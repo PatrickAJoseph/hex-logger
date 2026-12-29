@@ -7,7 +7,7 @@
 #include <debug_symbols.h>
 
 #ifndef HEX_LOGGER_BUFFER_SIZE
-#define HEX_LOGGER_BUFFER_SIZE      (128U)
+#define HEX_LOGGER_BUFFER_SIZE      (64U)
 #endif /* HEX_LOGGER_BUFFER_SIZE */
 
 #define HEX_LOGGER_LEVEL_INFO           (0U)
@@ -234,6 +234,8 @@ do {                                                                            
     HEX_LOGGER_CONCAT(HEX_LOGGER_SEND_, _type) \
     (_name, _level, _file, _index, _value)
 
-#define HEX_LOGGER_FILE_MARKER(x)           const int HEX_FILE_MARKER_##x = x
+#define HEX_LOGGER_FILE_MARKER(x)                                           \
+    const int HEX_LOGGER_FILE_MARKER_##x = x;                               \
+    const char* HEX_LOGGER_FILE_MARKER_FILE_NAME_##x = __FILE__;
 
 #endif /* __HEX_LOGGER_H__ */
