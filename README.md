@@ -23,3 +23,5 @@ The following log levels are supported: ERROR, WARNING, INFO, DEBUG.
 The host PC tool can monitor and log the incoming log packets from the device through
 the required interface. Currently, only UART interface is supported. It is also used
 to generate the debug symbols and for generating the file indices for the C code base.
+
+![Output](images/output.png)
